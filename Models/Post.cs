@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace BlogMVC.Models
@@ -19,6 +20,7 @@ namespace BlogMVC.Models
         [MaxLength(100, ErrorMessage = "The Name cannot exceed 100 characters")]
         public string Author { get; set; }
 
+        [ValidateNever]
         public string FeatureImagePath { get; set; }
 
         [DataType(DataType.Date)]
@@ -27,8 +29,10 @@ namespace BlogMVC.Models
         [ForeignKey("Category")]
         public int CategoryId { get; set; }
 
+        [ValidateNever]
         public Category Category { get; set; }
 
+        [ValidateNever]
         public ICollection<Comment> Comments { get; set; }
     }
 }
