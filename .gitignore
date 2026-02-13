@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.dbmdl
+*.cache
+*.pdb
+*.log
+node_modules/
